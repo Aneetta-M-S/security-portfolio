@@ -1,0 +1,12 @@
+.env
+secrets/
+*.key
+*.pem
+wazuh-install-files.tar
+*passwords*.txt
+
+*.pcap
+*.pcapng
+samples/
+
+.DS_Store
