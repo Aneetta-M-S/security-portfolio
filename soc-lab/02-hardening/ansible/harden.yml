@@ -4,6 +4,8 @@
 - name: Harden Ubuntu 24.04 (CIS benchmark)
   hosts: targets
   become: true
+  vars:
+    ssh_allowed_users: aneetta
 
   tasks:
     # Fix 1: /tmp as its own tmpfs with nosuid, nodev, noexec (CIS 1.1.2.x)
@@ -34,7 +36,7 @@
           LogLevel VERBOSE
           Banner /etc/issue.net
           MaxStartups 10:30:60
-          AllowUsers aneetta
+          AllowUsers {{ ssh_allowed_users }}
           Ciphers aes256-gcm@openssh.com,aes128-gcm@openssh.com,aes256-ctr,aes192-ctr,aes128-ctr
           MACs hmac-sha2-512-etm@openssh.com,hmac-sha2-256-etm@openssh.com,umac-128-etm@openssh.com,hmac-sha2-512,hmac-sha2-256
         validate: /usr/sbin/sshd -t -f %s
