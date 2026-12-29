@@ -9,7 +9,11 @@
 
   tasks:
     # Fix 1: /tmp as its own tmpfs with nosuid, nodev, noexec (CIS 1.1.2.x)
+    # Ansible unpacks its module code into /tmp. Mounting a new /tmp over it
+    # mid-task hides those files, so this task unpacks into /var/tmp instead.
     - name: Mount /tmp as tmpfs with nosuid,nodev,noexec
+      environment:
+        TMPDIR: /var/tmp
       ansible.posix.mount:
         path: /tmp
         src: tmpfs
